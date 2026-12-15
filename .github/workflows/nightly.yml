@@ -1,0 +1,72 @@
+name: Nightly
+
+# Run nocturne sur main : ne s'exécute que si un commit a été poussé depuis le
+# dernier run terminé de ce workflow (comparaison de SHA via l'API Actions).
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.compare.outputs.should_run }}
+    steps:
+      # Le serveur git de cet environnement sert des repos SHA-256.
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+      - id: compare
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          LAST_SHA=$(git rev-parse HEAD)
+          LAST_RUN_SHA=$(gh api \
+            "repos/${{ github.repository }}/actions/workflows/nightly.yml/runs?status=completed&per_page=1" \
+            --jq '.workflow_runs[0].head_sha // ""')
+          if [ "$LAST_SHA" = "$LAST_RUN_SHA" ]; then
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            echo "Aucun nouveau commit depuis le dernier run nightly."
+          else
+            echo "should_run=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  nightly:
+    needs: check
+    if: needs.check.outputs.should_run == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      # Le serveur git de cet environnement sert des repos SHA-256.
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run smoke
+      - run: npm audit --audit-level=moderate || true
+
+  report-failure:
+    needs: nightly
+    if: failure()
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
+      - name: Ouvrir une issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create \
+            --title "Nightly en échec — ${{ github.sha }}" \
+            --label "nightly" \
+            --body "Run : ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
