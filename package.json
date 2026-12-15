@@ -1,6 +1,6 @@
 {
   "name": "@Jean-Rouyer-Automobiles/jra-cli",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "CLI interne JRA — scaffolding et déploiement des applications Next.js (style vercel-cli)",
   "license": "MIT",
   "type": "module",
