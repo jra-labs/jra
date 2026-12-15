@@ -56,7 +56,7 @@ export function help(): string {
     '',
     `${pc.bold('Exemples')} :`,
     '  jra delete mon-app',
-    '  jra delete damienmillet/thb',
+    '  jra delete raw/toto',
     '  jra delete mon-app --dry-run',
     '  jra delete mon-app --only-integrations --yes',
     '',
