@@ -18,9 +18,10 @@ jobs:
       release_created: ${{ steps.release.outputs.release_created }}
       tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
+      # L'action composite locale exige un checkout préalable (pour lire
+      # .github/actions/setup/action.yml) : on garde le checkout, sans node.
       - uses: ./.github/actions/setup
         with:
-          with-checkout: false
           with-node: false
       - uses: googleapis/release-please-action@v5.0.3
         id: release
