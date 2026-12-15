@@ -6,7 +6,7 @@ import { test } from 'node:test';
 import { fileURLToPath } from 'node:url';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const bin = join(root, 'bin', 'jra.mjs');
+const bin = join(root, 'dist', 'bin', 'jra.js');
 
 function run(args) {
   return spawnSync(process.execPath, [bin, ...args], { encoding: 'utf8' });
