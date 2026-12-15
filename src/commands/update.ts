@@ -12,7 +12,7 @@ export function help(): string {
     '',
     `${pc.bold('Usage')} : jra update`,
     '',
-    `Interroge le registre npm (cache contourné) et affiche la version actuelle,`,
+    `Interroge l'API GitHub Releases (cache contourné) et affiche la version actuelle,`,
     `la dernière version publiée, et si une mise à jour est disponible.`,
     `Pour installer la nouvelle version : ${pc.cyan('jra upgrade')}.`,
     '',
@@ -38,7 +38,7 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
 
   const info = await checkForUpdate({ force: true });
   if (!info) {
-    log.warn('Impossible de contacter le registre npm pour vérifier les mises à jour.');
+    log.warn('Impossible de contacter GitHub pour vérifier les mises à jour.');
     return 1;
   }
 
