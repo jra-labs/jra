@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.2](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.0.1...v1.0.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **cli:** compile le TypeScript en dist/ pour supporter l'installation dans node_modules ([#12](https://github.com/Jean-Rouyer-Automobiles/jra/issues/12)) ([7abf75c](https://github.com/Jean-Rouyer-Automobiles/jra/commit/7abf75cd699d73cfc1750c245012e7d7b312c4b985ed1f63be2c96af6a9f0282))
+
 ## [1.0.1](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.0.0...v1.0.1) (2026-12-15)
 
 
