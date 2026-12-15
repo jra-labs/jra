@@ -17,7 +17,7 @@ export function help(): string {
     '  -y, --yes            installe sans confirmation (utile en CI/script)',
     '  -h, --help           affiche cette aide',
     '',
-    `Vérifie d'abord la dernière version publiée, puis lance :`,
+    `Vérifie d'abord la dernière release GitHub, puis lance :`,
     `  ${pc.cyan('npm install -g @Jean-Rouyer-Automobiles/jra-cli@latest')}`,
     '',
   ].join('\n');
@@ -41,7 +41,7 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
 
   const info = await checkForUpdate({ force: true });
   if (!info) {
-    log.warn('Impossible de contacter le registre npm pour vérifier les mises à jour.');
+    log.warn('Impossible de contacter GitHub pour vérifier les mises à jour.');
     return 1;
   }
 
