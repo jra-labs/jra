@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.1.0...v1.2.0) (2026-12-15)
+
+
+### Features
+
+* **delete:** accepte owner/repo comme cible, org par défaut Jean-Rouyer-Automobiles ([#18](https://github.com/Jean-Rouyer-Automobiles/jra/issues/18)) ([eba49a9](https://github.com/Jean-Rouyer-Automobiles/jra/commit/eba49a94af2fc9af232fc5c61d2af81dc49e5165d32785271a8f562fc041e73c))
+
 ## [1.1.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.0.2...v1.1.0) (2026-12-15)
 
 
