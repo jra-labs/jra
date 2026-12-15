@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/jra-labs/jra/compare/v1.5.0...v1.5.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **cli:** ne plus afficher la notification de mise à jour lors de jra upgrade/update ([#35](https://github.com/jra-labs/jra/issues/35)) ([b27dc09](https://github.com/jra-labs/jra/commit/b27dc09563eb5ac9b66945d89849598d0dbfab5d69d03ab4a7412bb9798257a0))
+
 ## [1.5.0](https://github.com/jra-labs/jra/compare/v1.4.1...v1.5.0) (2026-12-15)
 
 
