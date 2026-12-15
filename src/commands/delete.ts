@@ -2,8 +2,8 @@ import arg from 'arg';
 import { isCancel, multiselect, text } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
-import type { CommandContext } from '../bin/jra.ts';
-import { log } from '../util/log.ts';
+import type { CommandContext } from '../bin/jra.js';
+import { log } from '../util/log.js';
 
 export const description =
   'Supprime un projet de A à Z : dépôt GitHub, projet Vercel et intégrations Vercel';

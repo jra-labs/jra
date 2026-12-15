@@ -1,6 +1,6 @@
 import pc from 'picocolors';
-import type { CommandContext } from '../bin/jra.ts';
-import { log } from '../util/log.ts';
+import type { CommandContext } from '../bin/jra.js';
+import { log } from '../util/log.js';
 
 export const description = "Affiche l'aide du CLI";
 
@@ -38,7 +38,7 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
   const topic = argv.find((a) => !a.startsWith('-'));
   if (topic && topic !== 'help') {
     try {
-      const mod = await import(`./${topic}.ts`);
+      const mod = await import(`./${topic}.js`);
       if (typeof mod.help === 'function') {
         log.plain(mod.help());
         return 0;

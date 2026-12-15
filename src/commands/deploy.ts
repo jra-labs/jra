@@ -2,8 +2,8 @@ import arg from 'arg';
 import { confirm, isCancel, spinner } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
-import type { CommandContext } from '../bin/jra.ts';
-import { log } from '../util/log.ts';
+import type { CommandContext } from '../bin/jra.js';
+import { log } from '../util/log.js';
 
 export const description = 'Déploie l\'application sur Vercel (vercel build puis vercel deploy --prebuilt)';
 

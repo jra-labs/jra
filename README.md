@@ -3,12 +3,12 @@
 CLI interne en style `vercel-cli` pour standardiser le scaffolding et le déploiement
 des applications Next.js du groupe (App Router, TypeScript, Biome, Turborepo, Vercel).
 
-- Node.js >= 22 (type stripping natif : aucun build, le TypeScript s'exécute directement)
+- Node.js >= 22 (le TypeScript est compilé en JS dans `dist/` au build : aucun type stripping à l'exécution, compatible avec une installation dans `node_modules`)
 - ESM pur, `arg` pour le parsing, `@clack/prompts` pour l'interactif, `execa` pour le shell
 
 ## Installation
 
-Depuis le repo GitHub (aucune publication requise, npx clone le dépôt et exécute `bin/jra.mjs`) :
+Depuis le repo GitHub (aucune publication requise, npx clone le dépôt, build via `prepare` et exécute le binaire compilé) :
 
 ```bash
 npx github:Jean-Rouyer-Automobiles/jra <commande>

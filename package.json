@@ -13,14 +13,17 @@
     "access": "public"
   },
   "bin": {
-    "jra": "bin/jra.mjs"
+    "jra": "dist/bin/jra.js"
   },
   "engines": {
     "node": ">=22"
   },
   "scripts": {
-    "smoke": "node --test",
-    "typecheck": "tsc --noEmit"
+    "build": "tsc",
+    "smoke": "npm run build && node --test",
+    "typecheck": "tsc --noEmit",
+    "prepare": "npm run build",
+    "prepublishOnly": "npm run build"
   },
   "dependencies": {
     "@clack/prompts": "^0.11.0",
@@ -33,7 +36,6 @@
     "typescript": "^5.9.2"
   },
   "files": [
-    "bin",
-    "src"
+    "dist"
   ]
 }
