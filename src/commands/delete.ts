@@ -80,8 +80,7 @@ function stateSymbol(state: string): string {
   }
 }
 
-// Confirmation par retape du nom, avec le nom pré-copié dans le presse-papiers :
-// la ligne « copier » fait office de bouton, il suffit ensuite de Ctrl+V.
+// Confirmation par retape du nom, avec le nom pré-copié dans le presse-papiers.
 async function confirmByTyping(argName: string): Promise<boolean> {
   await copyToClipboard(argName);
   const prompt = new TextPrompt({
@@ -90,7 +89,6 @@ async function confirmByTyping(argName: string): Promise<boolean> {
       const header = [
         `${pc.gray('│')}`,
         `${stateSymbol(this.state)}  Commande destructive : tapez « ${argName} » pour confirmer la suppression`,
-        `${pc.gray('│')}  ${pc.cyan('⎘')} copier « ${argName} » — déjà dans le presse-papiers, collez avec ${pc.bold('Ctrl+V')}`,
         '',
       ].join('\n');
       const cursor = pc.inverse(pc.hidden('_'));
