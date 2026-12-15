@@ -1,12 +1,12 @@
 {
-  "name": "@Jean-Rouyer-Automobiles/jra-cli",
+  "name": "@jra-labs/jra-cli",
   "version": "1.4.0",
   "description": "CLI interne JRA — scaffolding et déploiement des applications Next.js (style vercel-cli)",
   "license": "MIT",
   "type": "module",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Jean-Rouyer-Automobiles/jra.git"
+    "url": "git+https://github.com/jra-labs/jra.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",

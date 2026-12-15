@@ -11,7 +11,7 @@ import { log } from '../util/log.js';
 export const description =
   'Supprime un projet de A à Z : dépôt GitHub, projet Vercel et intégrations Vercel';
 
-const DEFAULT_ORG = 'Jean-Rouyer-Automobiles';
+const DEFAULT_ORG = 'jra-labs';
 
 interface RepoRef {
   owner: string;

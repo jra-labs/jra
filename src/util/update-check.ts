@@ -7,9 +7,9 @@ import { readGlobalConfig, writeGlobalConfig } from './config.js';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 const CHECK_TIMEOUT_MS = 3000;
 
-export const PKG_NAME = '@Jean-Rouyer-Automobiles/jra-cli';
+export const PKG_NAME = '@jra-labs/jra-cli';
 
-const RELEASES_API = 'https://api.github.com/repos/Jean-Rouyer-Automobiles/jra/releases/latest';
+const RELEASES_API = 'https://api.github.com/repos/jra-labs/jra/releases/latest';
 
 export interface UpdateInfo {
   current: string;
@@ -55,7 +55,7 @@ async function fetchLatestViaApi(): Promise<string | null> {
 async function fetchLatestViaGh(): Promise<string | null> {
   try {
     const { stdout } = await execa('gh', [
-      'api', 'repos/Jean-Rouyer-Automobiles/jra/releases/latest', '--jq', '.tag_name',
+      'api', 'repos/jra-labs/jra/releases/latest', '--jq', '.tag_name',
     ], { timeout: CHECK_TIMEOUT_MS });
     return stdout.trim().replace(/^v/, '') || null;
   } catch {
