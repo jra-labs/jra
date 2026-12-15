@@ -3,12 +3,32 @@ import { isCancel, multiselect, text } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
+import { readConfig } from '../util/config.js';
 import { log } from '../util/log.js';
 
 export const description =
   'Supprime un projet de A à Z : dépôt GitHub, projet Vercel et intégrations Vercel';
 
-const ORG = 'Jean-Rouyer-Automobiles';
+const DEFAULT_ORG = 'Jean-Rouyer-Automobiles';
+
+interface RepoRef {
+  owner: string;
+  name: string;
+  fullName: string;
+}
+
+// Accepte « repo » (organisation par défaut) ou « owner/repo ».
+async function resolveRepo(argName: string): Promise<RepoRef | null> {
+  const parts = argName.split('/');
+  if (parts.length > 2 || parts.some((p) => !p)) return null;
+  const name = parts[parts.length - 1];
+  let owner = parts.length === 2 ? parts[0] : '';
+  if (!owner) {
+    const config = await readConfig();
+    owner = typeof config.githubOrg === 'string' && config.githubOrg ? config.githubOrg : DEFAULT_ORG;
+  }
+  return { owner, name, fullName: `${owner}/${name}` };
+}
 
 interface IntegrationResource {
   id: string;
@@ -24,7 +44,7 @@ export function help(): string {
     `${pc.bold('Usage')} : jra delete <nom> [options]`,
     '',
     `${pc.bold('Arguments')} :`,
-    '  <nom>                      nom du projet à supprimer',
+    '  <nom>                      nom du projet à supprimer, ou « owner/repo » pour une autre organisation',
     '',
     `${pc.bold('Options')} :`,
     '  --dry-run                  liste ce qui serait supprimé, ne touche à rien',
@@ -36,6 +56,7 @@ export function help(): string {
     '',
     `${pc.bold('Exemples')} :`,
     '  jra delete mon-app',
+    '  jra delete raw/toto',
     '  jra delete mon-app --dry-run',
     '  jra delete mon-app --only-integrations --yes',
     '',
@@ -50,14 +71,14 @@ function execaMessage(err: unknown): string {
   return String(err);
 }
 
-async function deleteGithubRepo(name: string, dryRun: boolean, failed: string[]): Promise<void> {
-  log.step(`Dépôt GitHub ${ORG}/${name}`);
+async function deleteGithubRepo(repo: RepoRef, dryRun: boolean, failed: string[]): Promise<void> {
+  log.step(`Dépôt GitHub ${repo.fullName}`);
   if (dryRun) {
-    log.plain(`   [dry-run] gh repo delete ${ORG}/${name} --yes`);
+    log.plain(`   [dry-run] gh repo delete ${repo.fullName} --yes`);
     return;
   }
   try {
-    await execa('gh', ['repo', 'delete', `${ORG}/${name}`, '--yes']);
+    await execa('gh', ['repo', 'delete', repo.fullName, '--yes']);
     log.success('dépôt supprimé');
   } catch (err) {
     const out = execaMessage(err);
@@ -217,12 +238,19 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
     return 0;
   }
 
-  const name = args._[0];
-  if (!name) {
+  const argName = args._[0];
+  if (!argName) {
     log.error('argument <nom> requis');
     log.plain(help());
     return 1;
   }
+
+  const repo = await resolveRepo(argName);
+  if (!repo) {
+    log.error('format invalide : utilisez « nom » ou « owner/repo »');
+    return 1;
+  }
+  const name = repo.name;
 
   const onlyFlags = ['--only-github', '--only-vercel', '--only-integrations'].filter(
     (f) => args[f as '--only-github'],
@@ -237,18 +265,18 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
   const dryRun = args['--dry-run'] ?? false;
 
   if (dryRun) {
-    log.warn(`mode dry-run : rien ne sera supprimé pour « ${name} »`);
+    log.warn(`mode dry-run : rien ne sera supprimé pour « ${argName} »`);
   } else if (!args['--yes']) {
     const typed = await text({
-      message: `Commande destructive : tapez « ${name} » pour confirmer la suppression`,
-      validate: (v) => (v === name ? undefined : `Tapez exactement « ${name} »`),
+      message: `Commande destructive : tapez « ${argName} » pour confirmer la suppression`,
+      validate: (v) => (v === argName ? undefined : `Tapez exactement « ${argName} »`),
     });
     if (isCancel(typed)) return 0;
   }
 
   const failed: string[] = [];
 
-  if (doGithub) await deleteGithubRepo(name, dryRun, failed);
+  if (doGithub) await deleteGithubRepo(repo, dryRun, failed);
   if (doVercel) await deleteVercelProject(name, dryRun, failed);
   if (doIntegrations) await deleteIntegrations(name, dryRun, failed);
 
@@ -256,6 +284,6 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
     log.error(`terminé avec des échecs : ${failed.join(', ')}`);
     return 1;
   }
-  log.success(dryRun ? `Dry-run terminé pour « ${name} », rien n'a été supprimé.` : `« ${name} » supprimé.`);
+  log.success(dryRun ? `Dry-run terminé pour « ${argName} », rien n'a été supprimé.` : `« ${argName} » supprimé.`);
   return 0;
 }
