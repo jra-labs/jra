@@ -27,7 +27,7 @@ const COMMANDS: Array<{ name: string; description: string }> = [
 export function help(): string {
   const lines = COMMANDS.map((c) => `  ${pc.bold(pc.cyan(c.name.padEnd(10)))} ${c.description}`);
   return [
-    `${pc.bold('jra')} v${readVersion()} — CLI interne jra-labs`,
+    `${pc.bold('jra')} v${readVersion()} — CLI interne Jean Rouyer Automobiles`,
     '',
     `${pc.bold('Usage')} : jra <commande> [options]`,
     '',
