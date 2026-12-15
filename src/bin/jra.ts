@@ -33,7 +33,9 @@ async function notifyUpdate(): Promise<void> {
 async function run(): Promise<number> {
   const [, , command, ...argv] = process.argv;
 
-  await notifyUpdate();
+  if (command !== 'upgrade' && command !== 'update') {
+    await notifyUpdate();
+  }
 
   // Sans argument (ou --help/-h) : affiche l'aide.
   if (!command || command === '-h' || command === '--help' || command === 'help') {
