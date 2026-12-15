@@ -1,0 +1,72 @@
+import { readFile } from 'node:fs/promises';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { execa } from 'execa';
+import { readGlobalConfig, writeGlobalConfig } from './config.js';
+
+const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
+const CHECK_TIMEOUT_MS = 3000;
+
+const PKG_NAME = '@Jean-Rouyer-Automobiles/jra-cli';
+
+interface UpdateInfo {
+  current: string;
+  latest: string;
+  updateAvailable: boolean;
+}
+
+async function readCurrentVersion(): Promise<string> {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const pkgPath = join(here, '..', '..', 'package.json');
+  const pkg = JSON.parse(await readFile(pkgPath, 'utf8')) as { version: string };
+  return pkg.version;
+}
+
+function semverCompare(a: string, b: string): number {
+  const pa = a.replace(/^v/, '').split('.').map(Number);
+  const pb = b.replace(/^v/, '').split('.').map(Number);
+  for (let i = 0; i < 3; i++) {
+    const va = pa[i] ?? 0;
+    const vb = pb[i] ?? 0;
+    if (va !== vb) return va - vb;
+  }
+  return 0;
+}
+
+async function fetchLatestVersion(): Promise<string | null> {
+  try {
+    const { stdout } = await execa('npm', ['view', PKG_NAME, 'version'], {
+      timeout: CHECK_TIMEOUT_MS,
+    });
+    return stdout.trim().replace(/^v/, '');
+  } catch {
+    return null;
+  }
+}
+
+export async function checkForUpdate(): Promise<UpdateInfo | null> {
+  const current = await readCurrentVersion();
+
+  const cfg = await readGlobalConfig();
+  const lastCheck = typeof cfg.lastUpdateCheck === 'number' ? cfg.lastUpdateCheck : 0;
+  const cachedLatest = typeof cfg.latestVersion === 'string' ? cfg.latestVersion : null;
+
+  let latest: string | null = null;
+
+  if (Date.now() - lastCheck < CACHE_TTL_MS && cachedLatest) {
+    latest = cachedLatest;
+  } else {
+    latest = await fetchLatestVersion();
+    if (latest) {
+      await writeGlobalConfig({ lastUpdateCheck: Date.now(), latestVersion: latest });
+    }
+  }
+
+  if (!latest) return null;
+
+  return {
+    current,
+    latest,
+    updateAvailable: semverCompare(latest, current) > 0,
+  };
+}
