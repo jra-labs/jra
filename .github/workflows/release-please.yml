@@ -1,5 +1,8 @@
 name: Release Please
 
+# Le tag/release créé par release-please l'est avec le GITHUB_TOKEN : GitHub ne
+# déclenche aucun workflow sur un tel événement push. Le publish est donc fait
+# ici, dans le même run, quand une release est créée.
 on:
   push:
     branches: [main]
@@ -11,9 +14,37 @@ permissions:
 jobs:
   release-please:
     runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
       # Le serveur git de cet environnement sert des repos SHA-256.
       - run: git config --global init.defaultObjectFormat sha256
       - uses: googleapis/release-please-action@v5.0.3
+        id: release
         with:
           release-type: node
+
+  publish:
+    needs: release-please
+    if: ${{ needs.release-please.outputs.release_created }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      # Le serveur git de cet environnement sert des repos SHA-256.
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: ${{ needs.release-please.outputs.tag_name }}
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run smoke
+      - run: npm publish --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
