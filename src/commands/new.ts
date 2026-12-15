@@ -7,19 +7,11 @@ import type { CommandContext } from '../bin/jra.js';
 import { parseArgs } from '../util/args.js';
 import { readConfig, writeProjectConfig } from '../util/config.js';
 import { log } from '../util/log.js';
+import { slugify } from '../util/slug.js';
 
 export const description = 'Scaffold un nouveau projet depuis le template GitHub privé';
 
 const DEFAULT_TEMPLATE_REPO = 'jra-labs/jra-template';
-
-// Slug npm valide à partir d'un nom saisi.
-function slugify(name: string): string {
-  return name
-    .trim()
-    .toLowerCase()
-    .replace(/[^a-z0-9-_]+/g, '-')
-    .replace(/^-+|-+$/g, '') || 'jra-app';
-}
 
 export function help(): string {
   return [

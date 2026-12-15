@@ -15,7 +15,7 @@ export interface UpdateInfo {
   updateAvailable: boolean;
 }
 
-function semverCompare(a: string, b: string): number {
+export function semverCompare(a: string, b: string): number {
   const pa = a.replace(/^v/, '').split('.').map(Number);
   const pb = b.replace(/^v/, '').split('.').map(Number);
   for (let i = 0; i < 3; i++) {
