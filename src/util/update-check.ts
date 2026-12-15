@@ -7,9 +7,9 @@ import { readGlobalConfig, writeGlobalConfig } from './config.js';
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 const CHECK_TIMEOUT_MS = 3000;
 
-const PKG_NAME = '@Jean-Rouyer-Automobiles/jra-cli';
+export const PKG_NAME = '@Jean-Rouyer-Automobiles/jra-cli';
 
-interface UpdateInfo {
+export interface UpdateInfo {
   current: string;
   latest: string;
   updateAvailable: boolean;
@@ -44,29 +44,33 @@ async function fetchLatestVersion(): Promise<string | null> {
   }
 }
 
-export async function checkForUpdate(): Promise<UpdateInfo | null> {
-  const current = await readCurrentVersion();
-
-  const cfg = await readGlobalConfig();
-  const lastCheck = typeof cfg.lastUpdateCheck === 'number' ? cfg.lastUpdateCheck : 0;
-  const cachedLatest = typeof cfg.latestVersion === 'string' ? cfg.latestVersion : null;
-
-  let latest: string | null = null;
-
-  if (Date.now() - lastCheck < CACHE_TTL_MS && cachedLatest) {
-    latest = cachedLatest;
-  } else {
-    latest = await fetchLatestVersion();
-    if (latest) {
-      await writeGlobalConfig({ lastUpdateCheck: Date.now(), latestVersion: latest });
+async function resolveLatest(force: boolean): Promise<string | null> {
+  if (!force) {
+    const cfg = await readGlobalConfig();
+    const lastCheck = typeof cfg.lastUpdateCheck === 'number' ? cfg.lastUpdateCheck : 0;
+    const cachedLatest = typeof cfg.latestVersion === 'string' ? cfg.latestVersion : null;
+    if (Date.now() - lastCheck < CACHE_TTL_MS && cachedLatest) {
+      return cachedLatest;
     }
   }
+  const latest = await fetchLatestVersion();
+  if (latest) {
+    await writeGlobalConfig({ lastUpdateCheck: Date.now(), latestVersion: latest });
+  }
+  return latest;
+}
 
+export async function checkForUpdate(options: { force?: boolean } = {}): Promise<UpdateInfo | null> {
+  const current = await readCurrentVersion();
+  const latest = await resolveLatest(options.force ?? false);
   if (!latest) return null;
-
   return {
     current,
     latest,
     updateAvailable: semverCompare(latest, current) > 0,
   };
+}
+
+export async function upgradeToLatest(): Promise<void> {
+  await execa('npm', ['install', '-g', `${PKG_NAME}@latest`], { stdio: 'pipe' });
 }
