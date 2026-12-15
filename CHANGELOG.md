@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.0.1](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.0.0...v1.0.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* publie le package dans le workflow release-please quand une release est créée ([#8](https://github.com/Jean-Rouyer-Automobiles/jra/issues/8)) ([736c8fd](https://github.com/Jean-Rouyer-Automobiles/jra/commit/736c8fd0db7c2139340aa1ec746b33aa7cf6018150b37c6919d6971d06ef3920))
+
 ## 1.0.0 (2026-12-15)
 
 
