@@ -1,7 +1,7 @@
 {
   "name": "@jra-labs/jra-cli",
   "version": "1.5.1",
-  "description": "CLI interne JRA — scaffolding et déploiement des applications Next.js (style vercel-cli)",
+  "description": "CLI JRA — scaffolding et déploiement des applications Next.js (style vercel-cli)",
   "license": "MIT",
   "type": "module",
   "repository": {
