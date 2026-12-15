@@ -18,7 +18,7 @@ export function help(): string {
     '  -h, --help           affiche cette aide',
     '',
     `Vérifie d'abord la dernière release GitHub, puis lance :`,
-    `  ${pc.cyan('npm install -g @Jean-Rouyer-Automobiles/jra-cli@latest')}`,
+    `  ${pc.cyan('npm install -g @jra-labs/jra-cli@latest')}`,
     '',
   ].join('\n');
 }

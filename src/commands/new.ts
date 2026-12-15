@@ -10,7 +10,7 @@ import { log } from '../util/log.js';
 
 export const description = 'Scaffold un nouveau projet depuis le template GitHub privé';
 
-const DEFAULT_TEMPLATE_REPO = 'Jean-Rouyer-Automobiles/jra-template';
+const DEFAULT_TEMPLATE_REPO = 'jra-labs/jra-template';
 
 // Slug npm valide à partir d'un nom saisi.
 function slugify(name: string): string {

@@ -1,4 +1,4 @@
-# jra — CLI interne Jean-Rouyer-Automobiles
+# jra — CLI interne jra-labs
 
 CLI interne en style `vercel-cli` pour standardiser le scaffolding et le déploiement
 des applications Next.js du groupe (App Router, TypeScript, Biome, Turborepo, Vercel).
@@ -11,20 +11,20 @@ des applications Next.js du groupe (App Router, TypeScript, Biome, Turborepo, Ve
 Depuis le repo GitHub (aucune publication requise, npx clone le dépôt, build via `prepare` et exécute le binaire compilé) :
 
 ```bash
-npx github:Jean-Rouyer-Automobiles/jra <commande>
+npx github:jra-labs/jra <commande>
 ```
 
 Depuis GitHub Packages (`npm.pkg.github.com`, publié par la CI au tag `v*`) :
 
 ```bash
 # ~/.npmrc : //npm.pkg.github.com/:_authToken=<token avec read:packages>
-npx --registry https://npm.pkg.github.com @Jean-Rouyer-Automobiles/jra-cli <commande>
+npx --registry https://npm.pkg.github.com @jra-labs/jra-cli <commande>
 # ou en global
-npm install -g @Jean-Rouyer-Automobiles/jra-cli
+npm install -g @jra-labs/jra-cli
 jra --help
 ```
 
-> Le scope `@Jean-Rouyer-Automobiles` est imposé par GitHub Packages (il doit correspondre à l'organisation).
+> Le scope `@jra-labs` est imposé par GitHub Packages (il doit correspondre à l'organisation).
 
 ## Commandes
 
@@ -104,7 +104,7 @@ jra upgrade -y       # installation directe
 
 ```json
 {
-  "templateRepo": "Jean-Rouyer-Automobiles/jra-template",
+  "templateRepo": "jra-labs/jra-template",
   "envFile": ".env.local"
 }
 ```
