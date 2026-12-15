@@ -1,8 +1,6 @@
-import { readFile } from 'node:fs/promises';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { execa } from 'execa';
 import { readGlobalConfig, writeGlobalConfig } from './config.js';
+import { readVersion } from './version.js';
 
 const CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
 const CHECK_TIMEOUT_MS = 3000;
@@ -15,13 +13,6 @@ export interface UpdateInfo {
   current: string;
   latest: string;
   updateAvailable: boolean;
-}
-
-async function readCurrentVersion(): Promise<string> {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const pkgPath = join(here, '..', '..', 'package.json');
-  const pkg = JSON.parse(await readFile(pkgPath, 'utf8')) as { version: string };
-  return pkg.version;
 }
 
 function semverCompare(a: string, b: string): number {
@@ -84,7 +75,7 @@ async function resolveLatest(force: boolean): Promise<string | null> {
 }
 
 export async function checkForUpdate(options: { force?: boolean } = {}): Promise<UpdateInfo | null> {
-  const current = await readCurrentVersion();
+  const current = await readVersion();
   const latest = await resolveLatest(options.force ?? false);
   if (!latest) return null;
   return {
