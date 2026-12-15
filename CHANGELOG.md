@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.2.0...v1.3.0) (2026-12-15)
+
+
+### Features
+
+* **delete:** nom pré-copié dans le presse-papiers à la confirmation (Ctrl+V pour coller) ([#21](https://github.com/Jean-Rouyer-Automobiles/jra/issues/21)) ([2bb6847](https://github.com/Jean-Rouyer-Automobiles/jra/commit/2bb6847c0e9438e485f38812b60c323ae29dbeb97299d49d8bc8bff2a076e697))
+
 ## [1.2.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.1.0...v1.2.0) (2026-12-15)
 
 
