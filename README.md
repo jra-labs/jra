@@ -1,6 +1,6 @@
-# jra — CLI interne jra-labs
+# jra — CLI jra-labs
 
-CLI interne en style `vercel-cli` pour standardiser le scaffolding et le déploiement
+CLI en style `vercel-cli` pour standardiser le scaffolding et le déploiement
 des applications Next.js du groupe (App Router, TypeScript, Biome, Turborepo, Vercel).
 
 - Node.js >= 22 (le TypeScript est compilé en JS dans `dist/` au build : aucun type stripping à l'exécution, compatible avec une installation dans `node_modules`)
