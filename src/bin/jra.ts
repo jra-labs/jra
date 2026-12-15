@@ -30,11 +30,13 @@ async function notifyUpdate(): Promise<void> {
   }
 }
 
+let updatePromise: Promise<void> | null = null;
+
 async function run(): Promise<number> {
   const [, , command, ...argv] = process.argv;
 
   if (command !== 'upgrade' && command !== 'update') {
-    await notifyUpdate();
+    updatePromise = notifyUpdate();
   }
 
   // Sans argument (ou --help/-h) : affiche l'aide.
@@ -69,7 +71,10 @@ async function run(): Promise<number> {
 }
 
 run()
-  .then((code) => process.exit(code))
+  .then(async (code) => {
+    if (updatePromise) await updatePromise;
+    process.exit(code);
+  })
   .catch((err: unknown) => {
     console.error(`Error: ${err instanceof Error ? err.message : String(err)}`);
     process.exit(1);
