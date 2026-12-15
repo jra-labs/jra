@@ -1,10 +1,10 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-import arg from 'arg';
 import { isCancel, multiselect, text } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
+import { parseArgs } from '../util/args.js';
 import { readConfig, writeProjectConfig } from '../util/config.js';
 import { log } from '../util/log.js';
 
@@ -40,15 +40,9 @@ export function help(): string {
 }
 
 export default async function cmd({ argv }: CommandContext): Promise<number> {
-  const args = arg(
-    {
-      '--help': Boolean,
-      '-h': '--help',
-    },
-    { argv, permissive: false },
-  );
+  const { args, help: helpRequested } = parseArgs({}, argv);
 
-  if (args['--help']) {
+  if (helpRequested) {
     log.plain(help());
     return 0;
   }

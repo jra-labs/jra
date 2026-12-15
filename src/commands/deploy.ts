@@ -1,8 +1,8 @@
-import arg from 'arg';
 import { confirm, isCancel, spinner } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
+import { parseArgs } from '../util/args.js';
 import { log } from '../util/log.js';
 
 export const description = 'Déploie l\'application sur Vercel (vercel build puis vercel deploy --prebuilt)';
@@ -28,19 +28,17 @@ export function help(): string {
 }
 
 export default async function cmd({ argv }: CommandContext): Promise<number> {
-  const args = arg(
+  const { args, help: helpRequested } = parseArgs(
     {
       '--prod': Boolean,
       '--target': String,
       '-t': '--target',
       '--debug': Boolean,
-      '--help': Boolean,
-      '-h': '--help',
     },
-    { argv, permissive: false },
+    argv,
   );
 
-  if (args['--help']) {
+  if (helpRequested) {
     log.plain(help());
     return 0;
   }
