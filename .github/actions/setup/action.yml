@@ -1,41 +1,12 @@
 name: Setup
-description: Config git SHA-256 + checkout + setup-node 22 (commun à tous les workflows)
-
-inputs:
-  ref:
-    description: Ref explicite à checkout (vide = comportement par défaut de checkout)
-    required: false
-    default: ''
-  fetch-depth:
-    description: fetch-depth pour actions/checkout
-    required: false
-    default: '1'
-  registry-url:
-    description: registry-url pour actions/setup-node (vide = npm public)
-    required: false
-    default: ''
-  with-checkout:
-    description: Exécuter actions/checkout
-    required: false
-    default: 'true'
-  with-node:
-    description: Exécuter actions/setup-node
-    required: false
-    default: 'true'
+description: Config git SHA-256 + checkout + setup-node 22
 
 runs:
   using: composite
   steps:
-    # Le serveur git de cet environnement sert des repos SHA-256.
     - run: git config --global init.defaultObjectFormat sha256
       shell: bash
     - uses: actions/checkout@v7.0.1
-      if: inputs.with-checkout == 'true'
-      with:
-        ref: ${{ inputs.ref }}
-        fetch-depth: ${{ inputs.fetch-depth }}
     - uses: actions/setup-node@v7.2.0
-      if: inputs.with-node == 'true'
       with:
         node-version: 22
-        registry-url: ${{ inputs.registry-url }}
