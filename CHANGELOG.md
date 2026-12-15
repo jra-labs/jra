@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.3.0...v1.4.0) (2026-12-15)
+
+
+### Features
+
+* **cli:** ajoute les commandes jra update et jra upgrade ([#24](https://github.com/Jean-Rouyer-Automobiles/jra/issues/24)) ([b6f1d7e](https://github.com/Jean-Rouyer-Automobiles/jra/commit/b6f1d7efef725eb938c8671abbc50efc92e6eb33adeefe19bd3d3648f09614cf))
+
 ## [1.3.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.2.0...v1.3.0) (2026-12-15)
 
 
