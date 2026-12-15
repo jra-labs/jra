@@ -6,6 +6,7 @@ export const description = "Affiche l'aide du CLI";
 
 // Table statique pour garder le chargement lazy : help n'importe aucune commande.
 const COMMANDS: Array<{ name: string; description: string }> = [
+  { name: 'delete', description: 'Supprime un projet de A à Z (dépôt GitHub, projet Vercel, intégrations Vercel)' },
   { name: 'deploy', description: 'Déploie l\'application sur Vercel (build puis deploy --prebuilt)' },
   { name: 'env', description: 'Récupère les variables d\'environnement Vercel (vercel env pull)' },
   { name: 'help', description: 'Affiche cette aide ou l\'aide d\'une commande' },
