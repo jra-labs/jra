@@ -1,0 +1,20 @@
+# Changelog
+
+## 1.0.0 (2026-12-15)
+
+
+### Features
+
+* ajoute la commande jra delete (dépôt GitHub, projet Vercel, intégrations Vercel) ([7bb3162](https://github.com/Jean-Rouyer-Automobiles/jra/commit/7bb31623454360daed081fee39a841230725fc1cb3138677ca5dc2c41a4c87e1))
+* ajoute release-please (config, manifest, workflow) ([#6](https://github.com/Jean-Rouyer-Automobiles/jra/issues/6)) ([e31da40](https://github.com/Jean-Rouyer-Automobiles/jra/commit/e31da4027e49e51ef12102061a189550bde0aeae466e4d37f4f9ed893a85c389))
+* CI GitHub Actions + publication GitHub Packages ([b78b11f](https://github.com/Jean-Rouyer-Automobiles/jra/commit/b78b11f642234d0f0b2b4131fe60b8d97a97df05273a290146001a9db9cb8b1d))
+* CI GitHub Actions + publication GitHub Packages (@jean-rouyer-automobiles/cli) ([6cd7233](https://github.com/Jean-Rouyer-Automobiles/jra/commit/6cd7233c54536835727c293277deba3f1727abe5f48902b80badc9e67b01bc14))
+* CLI jra v1 — dispatcher lazy, commandes help/new/deploy/env ([3365b56](https://github.com/Jean-Rouyer-Automobiles/jra/commit/3365b566668833934aa14affd13fa5697b49eaf139d6fe79ce5b4a92e4b4cac3))
+* CLI jra v1 — dispatcher lazy, commandes help/new/deploy/env ([d654f4e](https://github.com/Jean-Rouyer-Automobiles/jra/commit/d654f4e9686d818b1b99b0dd6f53c4757f178dfd86330ff0384890bf287859bc))
+* commande jra delete (dépôt GitHub, projet Vercel, intégrations Vercel) ([4900b28](https://github.com/Jean-Rouyer-Automobiles/jra/commit/4900b28bbd1f31f212268b9a5845b2e822c18631cc3fad262f5f13ca8cfdfb9a))
+
+
+### Bug Fixes
+
+* **ci:** checkout la branche head de la PR au lieu du merge ref ([24850d1](https://github.com/Jean-Rouyer-Automobiles/jra/commit/24850d17b9f41818feeec503b9a6bd90108f74098ee817dd98d67bcbb2c20271))
+* **ci:** init runner git en SHA-256 (miroir git SHA-256) + checkout branche head ([8754bd8](https://github.com/Jean-Rouyer-Automobiles/jra/commit/8754bd88998000f117905b53b02b08a020ae0d228e30d135cb3c96072f355ea3))
