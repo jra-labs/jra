@@ -12,12 +12,12 @@ jobs:
       # Le serveur git de cet environnement sert des repos SHA-256 : le runner
       # doit initialiser son repo en SHA-256, sinon "mismatched algorithms".
       - run: git config --global init.defaultObjectFormat sha256
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           # Sur pull_request, on checkout la branche head (fetchable) plutôt que
           # le merge ref, non fetchable via le proxy.
           ref: ${{ github.head_ref }}
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: 22
       - run: npm ci
