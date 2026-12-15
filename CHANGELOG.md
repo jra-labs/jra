@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.5.2](https://github.com/jra-labs/jra/compare/v1.5.1...v1.5.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **ci:** garde le checkout dans le job release-please ([#55](https://github.com/jra-labs/jra/issues/55)) ([9219eb6](https://github.com/jra-labs/jra/commit/9219eb6d10661a2394f4f103295233801dcfa559001d470ba33221dcc6a7fb7f))
+
+
+### Performance Improvements
+
+* **cli:** lance le check de mise a jour en arriere-plan ([#48](https://github.com/jra-labs/jra/issues/48)) ([69ebb3a](https://github.com/jra-labs/jra/commit/69ebb3a2b5028c5d261694e9ebedf5b54d4fcae92ba280373695f25d29f6a9d7))
+
+
+### Reverts
+
+* **ci:** supprime l'action composite locale ([#57](https://github.com/jra-labs/jra/issues/57)) ([0ab38f7](https://github.com/jra-labs/jra/commit/0ab38f7e6c1e522ed5cccbd3ea4b89ea8a310e3bec5ed393374c1f379746333f))
+
 ## [1.5.1](https://github.com/jra-labs/jra/compare/v1.5.0...v1.5.1) (2026-12-15)
 
 
