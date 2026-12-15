@@ -17,10 +17,11 @@ jobs:
     outputs:
       should_run: ${{ steps.compare.outputs.should_run }}
     steps:
-      - uses: ./.github/actions/setup
+      # Le serveur git de cet environnement sert des repos SHA-256.
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-          with-node: false
       - id: compare
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -41,7 +42,12 @@ jobs:
     if: needs.check.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     steps:
-      - uses: ./.github/actions/setup
+      # Le serveur git de cet environnement sert des repos SHA-256.
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
       - run: npm ci
       - run: npm run typecheck
       - run: npm run smoke
@@ -54,9 +60,8 @@ jobs:
     permissions:
       issues: write
     steps:
-      - uses: ./.github/actions/setup
-        with:
-          with-node: false
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
       - name: Ouvrir une issue
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
