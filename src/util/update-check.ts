@@ -9,6 +9,8 @@ const CHECK_TIMEOUT_MS = 3000;
 
 export const PKG_NAME = '@Jean-Rouyer-Automobiles/jra-cli';
 
+const RELEASES_API = 'https://api.github.com/repos/Jean-Rouyer-Automobiles/jra/releases/latest';
+
 export interface UpdateInfo {
   current: string;
   latest: string;
@@ -33,15 +35,36 @@ function semverCompare(a: string, b: string): number {
   return 0;
 }
 
-async function fetchLatestVersion(): Promise<string | null> {
+async function fetchLatestViaApi(): Promise<string | null> {
   try {
-    const { stdout } = await execa('npm', ['view', PKG_NAME, 'version'], {
-      timeout: CHECK_TIMEOUT_MS,
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), CHECK_TIMEOUT_MS);
+    const res = await fetch(RELEASES_API, {
+      signal: ctrl.signal,
+      headers: { accept: 'application/vnd.github+json' },
     });
-    return stdout.trim().replace(/^v/, '');
+    clearTimeout(timer);
+    if (!res.ok) return null;
+    const data = await res.json() as { tag_name?: string };
+    return data.tag_name?.replace(/^v/, '') ?? null;
   } catch {
     return null;
   }
+}
+
+async function fetchLatestViaGh(): Promise<string | null> {
+  try {
+    const { stdout } = await execa('gh', [
+      'api', 'repos/Jean-Rouyer-Automobiles/jra/releases/latest', '--jq', '.tag_name',
+    ], { timeout: CHECK_TIMEOUT_MS });
+    return stdout.trim().replace(/^v/, '') || null;
+  } catch {
+    return null;
+  }
+}
+
+async function fetchLatestVersion(): Promise<string | null> {
+  return (await fetchLatestViaApi()) ?? (await fetchLatestViaGh());
 }
 
 async function resolveLatest(force: boolean): Promise<string | null> {

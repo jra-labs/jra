@@ -76,8 +76,8 @@ jra env pull .env.development.local
 
 ### `jra update`
 
-Vérifie si une nouvelle version du CLI est disponible (interroge le registre npm,
-cache contourné) et affiche le résultat.
+Vérifie si une nouvelle version du CLI est disponible (interroge l'API GitHub
+Releases, cache contourné) et affiche le résultat.
 
 ```bash
 jra update
