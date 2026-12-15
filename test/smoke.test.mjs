@@ -44,6 +44,20 @@ test('new --help affiche l\'usage et exit 0', () => {
   assert.match(r.stdout, /jra new/);
 });
 
+test('delete --help affiche l\'usage et exit 0', () => {
+  const r = run(['delete', '--help']);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /jra delete/);
+  assert.match(r.stdout, /--dry-run/);
+  assert.match(r.stdout, /--only-integrations/);
+});
+
+test('delete sans argument exit 1 et affiche l\'usage', () => {
+  const r = run(['delete']);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /<nom> requis/);
+});
+
 test('env --help affiche l\'usage et exit 0', () => {
   const r = run(['env', '--help']);
   assert.equal(r.status, 0);
