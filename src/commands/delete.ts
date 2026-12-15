@@ -1,8 +1,10 @@
 import arg from 'arg';
-import { isCancel, multiselect, text } from '@clack/prompts';
+import { TextPrompt } from '@clack/core';
+import { isCancel, multiselect } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
+import { copyToClipboard } from '../util/clipboard.js';
 import { readConfig } from '../util/config.js';
 import { log } from '../util/log.js';
 
@@ -49,6 +51,8 @@ export function help(): string {
     `${pc.bold('Options')} :`,
     '  --dry-run                  liste ce qui serait supprimé, ne touche à rien',
     '  --yes                      saute la confirmation par retape du nom',
+    '',
+    `${pc.bold('Astuce')} : à la confirmation, le nom est copié dans le presse-papiers, collez-le avec Ctrl+V.`,
     '  --only-github              ne supprime que le dépôt GitHub',
     '  --only-vercel              ne supprime que le projet Vercel',
     '  --only-integrations        ne supprime que les intégrations Vercel',
@@ -61,6 +65,50 @@ export function help(): string {
     '  jra delete mon-app --only-integrations --yes',
     '',
   ].join('\n');
+}
+
+function stateSymbol(state: string): string {
+  switch (state) {
+    case 'submit':
+      return pc.green('◇');
+    case 'cancel':
+      return pc.red('■');
+    case 'error':
+      return pc.yellow('▲');
+    default:
+      return pc.cyan('◇');
+  }
+}
+
+// Confirmation par retape du nom, avec le nom pré-copié dans le presse-papiers :
+// la ligne « copier » fait office de bouton, il suffit ensuite de Ctrl+V.
+async function confirmByTyping(argName: string): Promise<boolean> {
+  await copyToClipboard(argName);
+  const prompt = new TextPrompt({
+    validate: (v: string) => (v === argName ? undefined : `Tapez exactement « ${argName} »`),
+    render(this: TextPrompt) {
+      const header = [
+        `${pc.gray('│')}`,
+        `${stateSymbol(this.state)}  Commande destructive : tapez « ${argName} » pour confirmer la suppression`,
+        `${pc.gray('│')}  ${pc.cyan('⎘')} copier « ${argName} » — déjà dans le presse-papiers, collez avec ${pc.bold('Ctrl+V')}`,
+        '',
+      ].join('\n');
+      const cursor = pc.inverse(pc.hidden('_'));
+      const input = this.value ? this.valueWithCursor : cursor;
+      switch (this.state) {
+        case 'error':
+          return `${header.trim()}\n${pc.yellow('│')}  ${input}\n${pc.yellow('└')}  ${pc.yellow(this.error)}\n`;
+        case 'submit':
+          return `${header}${pc.gray('│')}  ${pc.dim(this.value)}\n`;
+        case 'cancel':
+          return `${header}${pc.gray('│')}  ${pc.strikethrough(pc.dim(this.value ?? ''))}\n${pc.gray('│')}\n`;
+        default:
+          return `${header}${pc.cyan('│')}  ${input}\n${pc.cyan('└')}\n`;
+      }
+    },
+  });
+  const typed = await prompt.prompt();
+  return !isCancel(typed);
 }
 
 function execaMessage(err: unknown): string {
@@ -267,11 +315,7 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
   if (dryRun) {
     log.warn(`mode dry-run : rien ne sera supprimé pour « ${argName} »`);
   } else if (!args['--yes']) {
-    const typed = await text({
-      message: `Commande destructive : tapez « ${argName} » pour confirmer la suppression`,
-      validate: (v) => (v === argName ? undefined : `Tapez exactement « ${argName} »`),
-    });
-    if (isCancel(typed)) return 0;
+    if (!(await confirmByTyping(argName))) return 0;
   }
 
   const failed: string[] = [];
