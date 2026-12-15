@@ -3,6 +3,10 @@
 // découpe process.argv, charge la commande invoquée en lazy (import dynamique),
 // et garantit une sortie propre (message stderr, exit 1, jamais de stacktrace brute).
 
+import pc from 'picocolors';
+import { checkForUpdate } from '../util/update-check.js';
+import { log } from '../util/log.js';
+
 export interface CommandContext {
   argv: string[];
 }
@@ -12,8 +16,24 @@ export type Command = (ctx: CommandContext) => Promise<number>;
 // Seuls les noms de commande simples sont acceptés (pas de traversée de répertoires).
 const COMMAND_NAME = /^[a-z0-9][a-z0-9-]*$/;
 
+async function notifyUpdate(): Promise<void> {
+  try {
+    const info = await checkForUpdate();
+    if (info?.updateAvailable) {
+      log.warn(
+        `Nouvelle version disponible : ${pc.bold(info.latest)} (actuelle : ${info.current}). ` +
+        `Mettez à jour avec : ${pc.cyan('npm install -g @Jean-Rouyer-Automobiles/jra-cli@latest')}`,
+      );
+    }
+  } catch {
+    // Le check de version ne doit jamais faire échouer le CLI.
+  }
+}
+
 async function run(): Promise<number> {
   const [, , command, ...argv] = process.argv;
+
+  await notifyUpdate();
 
   // Sans argument (ou --help/-h) : affiche l'aide.
   if (!command || command === '-h' || command === '--help' || command === 'help') {
