@@ -1,6 +1,6 @@
-import arg from 'arg';
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
+import { parseArgs } from '../util/args.js';
 import { checkForUpdate } from '../util/update-check.js';
 import { log } from '../util/log.js';
 
@@ -23,15 +23,9 @@ export function help(): string {
 }
 
 export default async function cmd({ argv }: CommandContext): Promise<number> {
-  const args = arg(
-    {
-      '--help': Boolean,
-      '-h': '--help',
-    },
-    { argv, permissive: false },
-  );
+  const { help: helpRequested } = parseArgs({}, argv);
 
-  if (args['--help']) {
+  if (helpRequested) {
     log.plain(help());
     return 0;
   }
