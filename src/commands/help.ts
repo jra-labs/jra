@@ -1,15 +1,7 @@
-import { readFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
 import { log } from '../util/log.js';
-
-function readVersion(): string {
-  const here = dirname(fileURLToPath(import.meta.url));
-  const pkg = JSON.parse(readFileSync(join(here, '..', '..', 'package.json'), 'utf8')) as { version: string };
-  return pkg.version;
-}
+import { readVersionSync } from '../util/version.js';
 
 export const description = "Affiche l'aide du CLI";
 
@@ -27,7 +19,7 @@ const COMMANDS: Array<{ name: string; description: string }> = [
 export function help(): string {
   const lines = COMMANDS.map((c) => `  ${pc.bold(pc.cyan(c.name.padEnd(10)))} ${c.description}`);
   return [
-    `${pc.bold('jra')} v${readVersion()} — CLI Jean Rouyer Automobiles`,
+    `${pc.bold('jra')} v${readVersionSync()} — CLI Jean Rouyer Automobiles`,
     '',
     `${pc.bold('Usage')} : jra <commande> [options]`,
     '',
