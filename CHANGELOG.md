@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.1](https://github.com/jra-labs/jra/compare/v1.4.0...v1.4.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **cli:** check de version via GitHub Releases API au lieu du registre npm ([#27](https://github.com/jra-labs/jra/issues/27)) ([7a0391a](https://github.com/jra-labs/jra/commit/7a0391ae364b477961a7dbeb66ee747d92a92e798add55e383f579e4ca9d3a5c))
+
 ## [1.4.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.3.0...v1.4.0) (2026-12-15)
 
 
