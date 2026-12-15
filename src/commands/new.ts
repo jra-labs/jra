@@ -4,9 +4,9 @@ import arg from 'arg';
 import { isCancel, multiselect, text } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
-import type { CommandContext } from '../bin/jra.ts';
-import { readConfig, writeProjectConfig } from '../util/config.ts';
-import { log } from '../util/log.ts';
+import type { CommandContext } from '../bin/jra.js';
+import { readConfig, writeProjectConfig } from '../util/config.js';
+import { log } from '../util/log.js';
 
 export const description = 'Scaffold un nouveau projet depuis le template GitHub privé';
 
