@@ -1,0 +1,32 @@
+name: Beta
+
+# Déclenchement manuel (onglet Actions) : valide le code puis publie un
+# package pre-release sur GitHub Packages avec le dist-tag npm `beta`.
+# Installable via : npx @jra-labs/jra-cli@beta
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  beta:
+    runs-on: ubuntu-latest
+    steps:
+      # Le serveur git de cet environnement sert des repos SHA-256.
+      - run: git config --global init.defaultObjectFormat sha256
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version: 22
+          registry-url: https://npm.pkg.github.com
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run smoke
+      # Bump en pre-release (x.y.z-beta.N) sans créer de tag git, pour ne pas
+      # déclencher release-please ni le workflow publish.
+      - run: npm version prerelease --preid=beta --no-git-tag-version
+      - run: npm publish --tag beta
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
