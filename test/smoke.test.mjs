@@ -64,6 +64,19 @@ test('env --help affiche l\'usage et exit 0', () => {
   assert.match(r.stdout, /env pull/);
 });
 
+test('update --help affiche l\'usage et exit 0', () => {
+  const r = run(['update', '--help']);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /jra update/);
+});
+
+test('upgrade --help affiche l\'usage et exit 0', () => {
+  const r = run(['upgrade', '--help']);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /jra upgrade/);
+  assert.match(r.stdout, /--yes/);
+});
+
 test('flag inconnu produit une erreur propre, exit 1, sans stacktrace', () => {
   const r = run(['deploy', '--flag-inconnu']);
   assert.equal(r.status, 1);

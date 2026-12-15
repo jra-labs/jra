@@ -11,6 +11,8 @@ const COMMANDS: Array<{ name: string; description: string }> = [
   { name: 'env', description: 'Récupère les variables d\'environnement Vercel (vercel env pull)' },
   { name: 'help', description: 'Affiche cette aide ou l\'aide d\'une commande' },
   { name: 'new', description: 'Scaffold un nouveau projet depuis le template GitHub privé' },
+  { name: 'update', description: 'Vérifie si une nouvelle version du CLI est disponible' },
+  { name: 'upgrade', description: 'Met à jour le CLI vers la dernière version disponible' },
 ].sort((a, b) => a.name.localeCompare(b.name));
 
 export function help(): string {
