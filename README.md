@@ -74,6 +74,28 @@ jra env pull                        # -> .env.local (ou envFile de jra.json)
 jra env pull .env.development.local
 ```
 
+### `jra update`
+
+Vérifie si une nouvelle version du CLI est disponible (interroge le registre npm,
+cache contourné) et affiche le résultat.
+
+```bash
+jra update
+```
+
+### `jra upgrade`
+
+Met à jour le CLI vers la dernière version publiée (`npm install -g`). Demande
+confirmation en interactif, `-y` pour passer la confirmation (CI/scripts).
+
+```bash
+jra upgrade          # confirmation interactive
+jra upgrade -y       # installation directe
+```
+
+> Au lancement de toute commande, le CLI vérifie aussi (cache 24h) si une version
+> plus récente existe et affiche un avertissement pointant vers `jra upgrade`.
+
 ## Configuration
 
 - Globale : `~/.jra/config.json` (créée à la première écriture)
