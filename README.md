@@ -18,13 +18,13 @@ Depuis GitHub Packages (`npm.pkg.github.com`, publié par la CI au tag `v*`) :
 
 ```bash
 # ~/.npmrc : //npm.pkg.github.com/:_authToken=<token avec read:packages>
-npx --registry https://npm.pkg.github.com @jean-rouyer-automobiles/cli <commande>
+npx --registry https://npm.pkg.github.com @Jean-Rouyer-Automobiles/jra-cli <commande>
 # ou en global
-npm install -g @jean-rouyer-automobiles/cli
+npm install -g @Jean-Rouyer-Automobiles/jra-cli
 jra --help
 ```
 
-> Le scope `@jean-rouyer-automobiles` est imposé par GitHub Packages (il doit correspondre à l'organisation).
+> Le scope `@Jean-Rouyer-Automobiles` est imposé par GitHub Packages (il doit correspondre à l'organisation).
 
 ## Commandes
 
