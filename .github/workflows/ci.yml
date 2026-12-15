@@ -10,17 +10,11 @@ jobs:
     if: github.event_name == 'pull_request' || !startsWith(github.event.head_commit.message, 'chore(main): release')
     runs-on: ubuntu-latest
     steps:
-      # Le serveur git de cet environnement sert des repos SHA-256 : le runner
-      # doit initialiser son repo en SHA-256, sinon "mismatched algorithms".
-      - run: git config --global init.defaultObjectFormat sha256
-      - uses: actions/checkout@v7.0.1
+      # Sur pull_request, on checkout la branche head (fetchable) plutôt que
+      # le merge ref, non fetchable via le proxy.
+      - uses: ./.github/actions/setup
         with:
-          # Sur pull_request, on checkout la branche head (fetchable) plutôt que
-          # le merge ref, non fetchable via le proxy.
           ref: ${{ github.head_ref }}
-      - uses: actions/setup-node@v7.2.0
-        with:
-          node-version: 22
       - run: npm ci
       - run: npm run typecheck
       - run: npm run smoke
