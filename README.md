@@ -8,16 +8,23 @@ des applications Next.js du groupe (App Router, TypeScript, Biome, Turborepo, Ve
 
 ## Installation
 
+Depuis le repo GitHub (aucune publication requise, npx clone le dépôt et exécute `bin/jra.mjs`) :
+
 ```bash
 npx github:Jean-Rouyer-Automobiles/jra <commande>
 ```
 
-Ou en global via GitHub Packages :
+Depuis GitHub Packages (`npm.pkg.github.com`, publié par la CI au tag `v*`) :
 
 ```bash
-npm install -g @jra/cli
+# ~/.npmrc : //npm.pkg.github.com/:_authToken=<token avec read:packages>
+npx --registry https://npm.pkg.github.com @jean-rouyer-automobiles/cli <commande>
+# ou en global
+npm install -g @jean-rouyer-automobiles/cli
 jra --help
 ```
+
+> Le scope `@jean-rouyer-automobiles` est imposé par GitHub Packages (il doit correspondre à l'organisation).
 
 ## Commandes
 
