@@ -1,0 +1,8 @@
+{
+  "packages": {
+    ".": {
+      "release-type": "node",
+      "package-name": "@jean-rouyer-automobiles/cli"
+    }
+  }
+}
