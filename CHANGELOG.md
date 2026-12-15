@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.0.2...v1.1.0) (2026-12-15)
+
+
+### Features
+
+* **cli:** vérifie au lancement si une nouvelle version est disponible et propose l'upgrade ([#15](https://github.com/Jean-Rouyer-Automobiles/jra/issues/15)) ([30f7a27](https://github.com/Jean-Rouyer-Automobiles/jra/commit/30f7a2737a122d80696dc814ff2cba8f9148a9f5f45b514cdf2a49b4774cff79))
+
 ## [1.0.2](https://github.com/Jean-Rouyer-Automobiles/jra/compare/v1.0.1...v1.0.2) (2026-12-15)
 
 
