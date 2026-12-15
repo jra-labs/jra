@@ -1,11 +1,12 @@
-import arg from 'arg';
 import { TextPrompt } from '@clack/core';
 import { isCancel, multiselect } from '@clack/prompts';
 import { execa } from 'execa';
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
+import { parseArgs } from '../util/args.js';
 import { copyToClipboard } from '../util/clipboard.js';
 import { readConfig } from '../util/config.js';
+import { execaMessage } from '../util/exec.js';
 import { log } from '../util/log.js';
 
 export const description =
@@ -107,14 +108,6 @@ async function confirmByTyping(argName: string): Promise<boolean> {
   });
   const typed = await prompt.prompt();
   return !isCancel(typed);
-}
-
-function execaMessage(err: unknown): string {
-  if (err && typeof err === 'object') {
-    const e = err as { message?: string; stdout?: string; stderr?: string };
-    return [e.message, e.stdout, e.stderr].filter(Boolean).join('\n');
-  }
-  return String(err);
 }
 
 async function deleteGithubRepo(repo: RepoRef, dryRun: boolean, failed: string[]): Promise<void> {
@@ -266,20 +259,18 @@ async function deleteIntegrations(name: string, dryRun: boolean, failed: string[
 }
 
 export default async function cmd({ argv }: CommandContext): Promise<number> {
-  const args = arg(
+  const { args, help: helpRequested } = parseArgs(
     {
       '--dry-run': Boolean,
       '--yes': Boolean,
       '--only-github': Boolean,
       '--only-vercel': Boolean,
       '--only-integrations': Boolean,
-      '--help': Boolean,
-      '-h': '--help',
     },
-    { argv, permissive: false },
+    argv,
   );
 
-  if (args['--help']) {
+  if (helpRequested) {
     log.plain(help());
     return 0;
   }
