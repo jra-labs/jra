@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.5.0](https://github.com/jra-labs/jra/compare/v1.4.1...v1.5.0) (2026-12-15)
+
+
+### Features
+
+* affiche la version courante dans l'aide (-h) ([#30](https://github.com/jra-labs/jra/issues/30)) ([3d45ac2](https://github.com/jra-labs/jra/commit/3d45ac2df251f2662ef365640baa5c5546240066d0c39a9d41385f94ce495790))
+
+
+### Bug Fixes
+
+* **delete:** supprime la ligne « copier » du prompt de confirmation ([#32](https://github.com/jra-labs/jra/issues/32)) ([d4af929](https://github.com/jra-labs/jra/commit/d4af9292d88504847543ca09abfdeb6ccbf89312de7b47015f3930e82a1d087d))
+
 ## [1.4.1](https://github.com/jra-labs/jra/compare/v1.4.0...v1.4.1) (2026-12-15)
 
 
