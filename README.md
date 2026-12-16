@@ -37,6 +37,22 @@ jra                  # équivalent à jra help
 jra help deploy      # aide de la commande deploy
 ```
 
+### `jra bootstrap [owner/repo] [--tools gh] [--set <id>=<valeur>]... [--yes] [--dry-run]`
+
+Applique une suite de réglages déclarés par outil (`src/tools/`) : réglages du
+dépôt, permissions workflow, sécurité, protection/ruleset de `main`, code
+scanning pour `gh`. Chaque outil expose ses paramètres avec un défaut ; la
+valeur finale vient de `--set` > clé `bootstrap` de `jra.json` /
+`~/.jra/config.json` > défaut. Un paramètre booléen à `false` est sauté.
+Sans `--yes` en TTY, chaque paramètre est demandé interactivement.
+
+```bash
+jra bootstrap                              # interactif, tous les outils
+jra bootstrap --yes                        # non interactif, défauts
+jra bootstrap --tools gh --set gh.ruleset.main=false
+jra bootstrap --dry-run                    # affiche les commandes gh
+```
+
 ### `jra new <nom>`
 
 Scaffold un nouveau projet depuis le template GitHub privé (`gh repo clone`),
