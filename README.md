@@ -74,6 +74,18 @@ jra env pull                        # -> .env.local (ou envFile de jra.json)
 jra env pull .env.development.local
 ```
 
+### `jra gh labels [owner/repo]`
+
+Crée les labels standard (ai/*, audit, e2e, migration, pentest, performance,
+refactor, security, tdd) dans le dépôt GitHub cible via `gh label create`.
+Les labels déjà existants sont ignorés. Par défaut, cible `jra-labs/jra`.
+
+```bash
+jra gh labels                                  # jra-labs/jra
+jra gh labels damienmillet/ssh-mcp-server     # dépôt explicite
+jra gh labels --dry-run                        # affiche les commandes sans exécuter
+```
+
 ### `jra update`
 
 Vérifie si une nouvelle version du CLI est disponible (interroge l'API GitHub

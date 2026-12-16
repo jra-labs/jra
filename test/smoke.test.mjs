@@ -77,6 +77,19 @@ test('upgrade --help affiche l\'usage et exit 0', () => {
   assert.match(r.stdout, /--yes/);
 });
 
+test('gh --help affiche l\'usage et exit 0', () => {
+  const r = run(['gh', '--help']);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /jra gh/);
+  assert.match(r.stdout, /labels/);
+});
+
+test('gh sans sous-commande exit 1 et affiche l\'usage', () => {
+  const r = run(['gh']);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /sous-commande requise/);
+});
+
 test('flag inconnu produit une erreur propre, exit 1, sans stacktrace', () => {
   const r = run(['deploy', '--flag-inconnu']);
   assert.equal(r.status, 1);
