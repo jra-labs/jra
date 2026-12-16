@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.8.0](https://github.com/jra-labs/jra/compare/v1.7.0...v1.8.0) (2026-12-16)
+
+
+### Features
+
+* **doctor:** affiche uniquement le numéro de version ([#65](https://github.com/jra-labs/jra/issues/65)) ([d3e893c](https://github.com/jra-labs/jra/commit/d3e893cb11c77919c082e77e7e068519bb61014bde46de2861baef298f33fd5f))
+
 ## [1.7.0](https://github.com/jra-labs/jra/compare/v1.6.1...v1.7.0) (2026-12-16)
 
 
