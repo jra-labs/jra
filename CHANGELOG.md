@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.0](https://github.com/jra-labs/jra/compare/v1.5.2...v1.6.0) (2026-12-16)
+
+
+### Features
+
+* **cli:** ajoute la commande jra doctor pour vérifier gh, vercel et neon ([#59](https://github.com/jra-labs/jra/issues/59)) ([5337ac6](https://github.com/jra-labs/jra/commit/5337ac6ccd667acb8ab0568f7457b38b718e318c3e84030ada62162896a98929))
+
 ## [1.5.2](https://github.com/jra-labs/jra/compare/v1.5.1...v1.5.2) (2026-12-15)
 
 
