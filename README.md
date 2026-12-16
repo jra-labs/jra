@@ -78,10 +78,12 @@ jra env pull .env.development.local
 
 Crée les labels standard (ai/*, audit, e2e, migration, pentest, performance,
 refactor, security, tdd) dans le dépôt GitHub cible via `gh label create`.
-Les labels déjà existants sont ignorés. Par défaut, cible `jra-labs/jra`.
+Les labels déjà existants sont ignorés. Sans argument, le dépôt cible est
+résolu depuis `githubOrg` + `project` (jra.json local, puis ~/.jra/config.json,
+défaut `jra-labs/jra`).
 
 ```bash
-jra gh labels                                  # jra-labs/jra
+jra gh labels                                  # githubOrg/project de la config (défaut jra-labs/jra)
 jra gh labels damienmillet/ssh-mcp-server     # dépôt explicite
 jra gh labels --dry-run                        # affiche les commandes sans exécuter
 ```
@@ -117,9 +119,17 @@ jra upgrade -y       # installation directe
 ```json
 {
   "templateRepo": "jra-labs/jra-template",
-  "envFile": ".env.local"
+  "envFile": ".env.local",
+  "githubOrg": "jra-labs",
+  "project": "jra"
 }
 ```
+
+Résolution de l'organisation / du projet partout où c'est pertinent :
+paramètre explicite (`owner/repo`) → `jra.json` local → `~/.jra/config.json`
+global → défaut (`jra-labs`, `jra`). `githubOrg` est utilisé quand un dépôt
+est donné sous la forme « nom » seul, et `githubOrg` + `project` définissent
+le dépôt cible par défaut (ex : `jra gh labels` sans argument).
 
 ## Développement
 
