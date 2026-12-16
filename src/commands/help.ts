@@ -9,6 +9,7 @@ export const description = "Affiche l'aide du CLI";
 const COMMANDS: Array<{ name: string; description: string }> = [
   { name: 'delete', description: 'Supprime un projet de A à Z (dépôt GitHub, projet Vercel, intégrations Vercel)' },
   { name: 'deploy', description: 'Déploie l\'application sur Vercel (build puis deploy --prebuilt)' },
+  { name: 'doctor', description: 'Vérifie l\'installation des outils requis (gh, vercel, neon)' },
   { name: 'env', description: 'Récupère les variables d\'environnement Vercel (vercel env pull)' },
   { name: 'help', description: 'Affiche cette aide ou l\'aide d\'une commande' },
   { name: 'new', description: 'Scaffold un nouveau projet depuis le template GitHub privé' },
