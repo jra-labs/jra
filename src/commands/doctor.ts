@@ -57,21 +57,24 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
   }
 
   let allOk = true;
+  const lines: string[] = [];
 
   for (const tool of TOOLS) {
     const found = await probe(tool);
     if (found) {
-      log.success(`${tool.name.padEnd(8)} ${pc.dim(found.bin)} — ${found.version}`);
+      lines.push(`  ${pc.green('✓')} ${tool.name.padEnd(8)} ${found.version}`);
     } else {
       allOk = false;
-      log.error(`${tool.name.padEnd(8)} non installé (binaires essayés : ${tool.bins.join(', ')})`);
+      lines.push(`  ${pc.red('✗')} ${tool.name.padEnd(8)} ${pc.red('non installé')}`);
     }
   }
+
+  log.plain(lines.join('\n'));
 
   if (allOk) {
     log.success('Tous les outils requis sont installés.');
     return 0;
   }
-  log.warn('Certains outils sont manquants — voir ci-dessus.');
+  log.warn('Certains outils sont manquants.');
   return 1;
 }
