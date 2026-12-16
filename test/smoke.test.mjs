@@ -82,6 +82,7 @@ test('gh --help affiche l\'usage et exit 0', () => {
   assert.equal(r.status, 0);
   assert.match(r.stdout, /jra gh/);
   assert.match(r.stdout, /labels/);
+  assert.match(r.stdout, /bootstrap/);
 });
 
 test('gh sans sous-commande exit 1 et affiche l\'usage', () => {

@@ -3,6 +3,7 @@ import type { CommandContext } from '../bin/jra.js';
 import { parseArgs } from '../util/args.js';
 import { log } from '../util/log.js';
 import { resolveDefaultRepo, resolveRepo } from './delete/github.js';
+import { bootstrapRepo } from './gh/bootstrap.js';
 import { createLabels } from './gh/labels.js';
 
 export const description = 'Commandes GitHub (gh) : labels, etc.';
@@ -16,6 +17,8 @@ export function help(): string {
     `${pc.bold('Sous-commandes')} :`,
     '  labels [owner/repo]     crée les labels standard dans le dépôt',
     '                          (défaut : githubOrg + project de jra.json / ~/.jra/config.json)',
+    '  bootstrap [owner/repo]  applique les réglages de base du dépôt (merge squash,',
+    '                          permissions workflow, sécurité, protection de main, code scanning)',
     '',
     `${pc.bold('Options')} :`,
     '  --dry-run               affiche les commandes gh sans les exécuter',
@@ -25,6 +28,8 @@ export function help(): string {
     '  jra gh labels',
     '  jra gh labels damienmillet/ssh-mcp-server',
     '  jra gh labels --dry-run',
+    '  jra gh bootstrap',
+    '  jra gh bootstrap --dry-run',
     '',
   ].join('\n');
 }
@@ -53,6 +58,15 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
       return 1;
     }
     return createLabels(repo, args['--dry-run'] ?? false);
+  }
+
+  if (sub === 'bootstrap') {
+    const repo = repoArg ? await resolveRepo(repoArg) : await resolveDefaultRepo();
+    if (!repo) {
+      log.error('format invalide : utilisez « owner/repo »');
+      return 1;
+    }
+    return bootstrapRepo(repo, args['--dry-run'] ?? false);
   }
 
   log.error(`sous-commande inconnue : ${sub}`);
