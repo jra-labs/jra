@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.6.1](https://github.com/jra-labs/jra/compare/v1.6.0...v1.6.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **ci:** quote if expression containing colon in ci.yml ([#61](https://github.com/jra-labs/jra/issues/61)) ([3485d25](https://github.com/jra-labs/jra/commit/3485d25a11af03c3a8079714874c80ce05393afc0fdf0e8dc3cd858bb0baf984))
+
 ## [1.6.0](https://github.com/jra-labs/jra/compare/v1.5.2...v1.6.0) (2026-12-16)
 
 
