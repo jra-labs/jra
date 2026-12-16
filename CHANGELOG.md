@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.7.0](https://github.com/jra-labs/jra/compare/v1.6.1...v1.7.0) (2026-12-16)
+
+
+### Features
+
+* **doctor:** affichage compact sans symbole répété par ligne ([#63](https://github.com/jra-labs/jra/issues/63)) ([4772ba3](https://github.com/jra-labs/jra/commit/4772ba322716e2f2f9f331df8cb5039c6e9b0ed076e0e78d17621cd40802f434))
+
 ## [1.6.1](https://github.com/jra-labs/jra/compare/v1.6.0...v1.6.1) (2026-12-16)
 
 
