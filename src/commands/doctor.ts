@@ -40,7 +40,8 @@ async function probe(tool: ToolSpec): Promise<{ bin: string; version: string } |
     try {
       const { stdout } = await execa(bin, tool.args, { reject: true });
       const firstLine = stdout.split('\n')[0].trim();
-      return { bin, version: firstLine || stdout.trim() };
+      const versionMatch = firstLine.match(/(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?)/);
+      return { bin, version: versionMatch ? versionMatch[1] : firstLine };
     } catch {
       // binaire absent ou en échec : on essaie l'alias suivant
     }
