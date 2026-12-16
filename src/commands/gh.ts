@@ -2,7 +2,7 @@ import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
 import { parseArgs } from '../util/args.js';
 import { log } from '../util/log.js';
-import { resolveRepo } from './delete/github.js';
+import { resolveDefaultRepo, resolveRepo } from './delete/github.js';
 import { createLabels } from './gh/labels.js';
 
 export const description = 'Commandes GitHub (gh) : labels, etc.';
@@ -15,6 +15,7 @@ export function help(): string {
     '',
     `${pc.bold('Sous-commandes')} :`,
     '  labels [owner/repo]     crée les labels standard dans le dépôt',
+    '                          (défaut : githubOrg + project de jra.json / ~/.jra/config.json)',
     '',
     `${pc.bold('Options')} :`,
     '  --dry-run               affiche les commandes gh sans les exécuter',
@@ -46,8 +47,7 @@ export default async function cmd({ argv }: CommandContext): Promise<number> {
   }
 
   if (sub === 'labels') {
-    const target = repoArg ?? 'jra-labs/jra';
-    const repo = await resolveRepo(target);
+    const repo = repoArg ? await resolveRepo(repoArg) : await resolveDefaultRepo();
     if (!repo) {
       log.error('format invalide : utilisez « owner/repo »');
       return 1;

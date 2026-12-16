@@ -4,6 +4,7 @@ import { execaMessage } from '../../util/exec.js';
 import { log } from '../../util/log.js';
 
 const DEFAULT_ORG = 'jra-labs';
+const DEFAULT_PROJECT = 'jra';
 
 export interface RepoRef {
   owner: string;
@@ -11,16 +12,28 @@ export interface RepoRef {
   fullName: string;
 }
 
-// Accepte « repo » (organisation par défaut) ou « owner/repo ».
+// Organisation : paramètre implicite (owner/repo), puis jra.json local,
+// puis ~/.jra/config.json global, puis défaut.
+async function ownerFromConfig(): Promise<string> {
+  const config = await readConfig();
+  return typeof config.githubOrg === 'string' && config.githubOrg ? config.githubOrg : DEFAULT_ORG;
+}
+
+// Dépôt par défaut : githubOrg + project des fichiers de config (local puis
+// global), avec « jra-labs/jra » en dernier recours.
+export async function resolveDefaultRepo(): Promise<RepoRef> {
+  const config = await readConfig();
+  const owner = typeof config.githubOrg === 'string' && config.githubOrg ? config.githubOrg : DEFAULT_ORG;
+  const name = typeof config.project === 'string' && config.project ? config.project : DEFAULT_PROJECT;
+  return { owner, name, fullName: `${owner}/${name}` };
+}
+
+// Accepte « repo » (organisation depuis la config) ou « owner/repo ».
 export async function resolveRepo(argName: string): Promise<RepoRef | null> {
   const parts = argName.split('/');
   if (parts.length > 2 || parts.some((p) => !p)) return null;
   const name = parts[parts.length - 1];
-  let owner = parts.length === 2 ? parts[0] : '';
-  if (!owner) {
-    const config = await readConfig();
-    owner = typeof config.githubOrg === 'string' && config.githubOrg ? config.githubOrg : DEFAULT_ORG;
-  }
+  const owner = parts.length === 2 ? parts[0] : await ownerFromConfig();
   return { owner, name, fullName: `${owner}/${name}` };
 }
 
