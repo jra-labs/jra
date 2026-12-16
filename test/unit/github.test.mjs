@@ -3,7 +3,7 @@ import { mkdtempSync, writeFileSync, mkdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { resolveDefaultRepo, resolveRepo } from '../../dist/commands/delete/github.js';
+import { resolveDefaultRepo, resolveRepo } from '../../dist/core/github.js';
 
 test('resolveRepo : owner/repo explicite', async () => {
   const r = await resolveRepo('raw/toto');

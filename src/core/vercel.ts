@@ -1,7 +1,7 @@
 import { isCancel, multiselect } from '@clack/prompts';
 import { execa } from 'execa';
-import { execaMessage } from '../../util/exec.js';
-import { log } from '../../util/log.js';
+import { execaMessage } from '../util/exec.js';
+import { log } from '../util/log.js';
 
 interface IntegrationResource {
   id: string;
