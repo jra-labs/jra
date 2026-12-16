@@ -8,7 +8,7 @@ import { parseArgs } from '../util/args.js';
 import { readConfig } from '../util/config.js';
 import { execaMessage } from '../util/exec.js';
 import { log } from '../util/log.js';
-import { resolveDefaultRepo, resolveRepo } from './delete/github.js';
+import { resolveDefaultRepo, resolveRepo } from '../core/github.js';
 
 export const description = 'Applique une suite de réglages par outil (gh…), interactif ou via paramètres';
 

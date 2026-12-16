@@ -1,7 +1,7 @@
 import { TextPrompt } from '@clack/core';
 import { isCancel } from '@clack/prompts';
 import pc from 'picocolors';
-import { copyToClipboard } from '../../util/clipboard.js';
+import { copyToClipboard } from '../util/clipboard.js';
 
 function stateSymbol(state: string): string {
   switch (state) {

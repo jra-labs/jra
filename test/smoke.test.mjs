@@ -44,16 +44,16 @@ test('new --help affiche l\'usage et exit 0', () => {
   assert.match(r.stdout, /jra new/);
 });
 
-test('delete --help affiche l\'usage et exit 0', () => {
-  const r = run(['delete', '--help']);
+test('remove --help affiche l\'usage et exit 0', () => {
+  const r = run(['remove', '--help']);
   assert.equal(r.status, 0);
-  assert.match(r.stdout, /jra delete/);
+  assert.match(r.stdout, /jra remove/);
   assert.match(r.stdout, /--dry-run/);
   assert.match(r.stdout, /--only-integrations/);
 });
 
-test('delete sans argument exit 1 et affiche l\'usage', () => {
-  const r = run(['delete']);
+test('remove sans argument exit 1 et affiche l\'usage', () => {
+  const r = run(['remove']);
   assert.equal(r.status, 1);
   assert.match(r.stderr, /<nom> requis/);
 });
@@ -77,18 +77,51 @@ test('upgrade --help affiche l\'usage et exit 0', () => {
   assert.match(r.stdout, /--yes/);
 });
 
-test('gh --help affiche l\'usage et exit 0', () => {
-  const r = run(['gh', '--help']);
+test('github --help affiche l\'usage du domaine et exit 0', () => {
+  const r = run(['github', '--help']);
   assert.equal(r.status, 0);
-  assert.match(r.stdout, /jra gh/);
+  assert.match(r.stdout, /jra github/);
   assert.match(r.stdout, /labels/);
   assert.match(r.stdout, /bootstrap/);
 });
 
-test('gh sans sous-commande exit 1 et affiche l\'usage', () => {
-  const r = run(['gh']);
+test('github sans action exit 1 et affiche l\'usage', () => {
+  const r = run(['github']);
   assert.equal(r.status, 1);
-  assert.match(r.stderr, /sous-commande requise/);
+  assert.match(r.stderr, /action requise/);
+});
+
+test('github labels --help affiche l\'usage et exit 0', () => {
+  const r = run(['github', 'labels', '--help']);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /jra github labels/);
+  assert.match(r.stdout, /--dry-run/);
+});
+
+test('vercel --help affiche l\'usage du domaine et exit 0', () => {
+  const r = run(['vercel', '--help']);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /jra vercel/);
+  assert.match(r.stdout, /link/);
+  assert.match(r.stdout, /delete/);
+});
+
+test('vercel link --help affiche l\'usage et exit 0', () => {
+  const r = run(['vercel', 'link', '--help']);
+  assert.equal(r.status, 0);
+  assert.match(r.stdout, /jra vercel link/);
+});
+
+test('vercel delete sans argument exit 1 et affiche l\'usage', () => {
+  const r = run(['vercel', 'delete']);
+  assert.equal(r.status, 1);
+  assert.match(r.stderr, /<nom> requis/);
+});
+
+test('domaine inconnu affiche l\'aide et exit 1', () => {
+  const r = run(['inconnu', 'link']);
+  assert.equal(r.status, 1);
+  assert.match(r.stdout, /Commandes/);
 });
 
 test('flag inconnu produit une erreur propre, exit 1, sans stacktrace', () => {

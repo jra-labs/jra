@@ -1,19 +1,19 @@
 import pc from 'picocolors';
 import type { CommandContext } from '../bin/jra.js';
+import { confirmByTyping } from '../core/confirm.js';
+import { deleteGithubRepo, resolveRepo } from '../core/github.js';
+import { deleteIntegrations, deleteVercelProject } from '../core/vercel.js';
 import { parseArgs } from '../util/args.js';
 import { log } from '../util/log.js';
-import { confirmByTyping } from './delete/confirm.js';
-import { deleteGithubRepo, resolveRepo } from './delete/github.js';
-import { deleteIntegrations, deleteVercelProject } from './delete/vercel.js';
 
 export const description =
   'Supprime un projet de A à Z : dépôt GitHub, projet Vercel et intégrations Vercel';
 
 export function help(): string {
   return [
-    `${pc.bold('jra delete')} — supprime un projet de A à Z (dépôt GitHub, projet Vercel, intégrations Vercel)`,
+    `${pc.bold('jra remove')} — supprime un projet de A à Z (dépôt GitHub, projet Vercel, intégrations Vercel)`,
     '',
-    `${pc.bold('Usage')} : jra delete <nom> [options]`,
+    `${pc.bold('Usage')} : jra remove <nom> [options]`,
     '',
     `${pc.bold('Arguments')} :`,
     '  <nom>                      nom du projet à supprimer, ou « owner/repo » pour une autre organisation',
@@ -29,10 +29,10 @@ export function help(): string {
     '  -h, --help                 affiche cette aide',
     '',
     `${pc.bold('Exemples')} :`,
-    '  jra delete mon-app',
-    '  jra delete raw/toto',
-    '  jra delete mon-app --dry-run',
-    '  jra delete mon-app --only-integrations --yes',
+    '  jra remove mon-app',
+    '  jra remove raw/toto',
+    '  jra remove mon-app --dry-run',
+    '  jra remove mon-app --only-integrations --yes',
     '',
   ].join('\n');
 }
